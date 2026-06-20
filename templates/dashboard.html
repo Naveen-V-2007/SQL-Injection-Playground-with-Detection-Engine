@@ -1,0 +1,66 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Detection Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding:20px }
+        table { border-collapse: collapse; width:100% }
+        th, td { padding:8px; border:1px solid #ddd }
+        .low { background: #d4edda } /* green */
+        .medium { background: #fff3cd } /* yellow */
+        .high { background: #ffe5b4 } /* orange */
+        .critical { background: #f8d7da } /* red */
+        .summary { margin-bottom:16px }
+    </style>
+    <meta http-equiv="refresh" content="5">
+    <!-- Simple auto-refresh every 5 seconds so learners can observe live logs -->
+</head>
+<body>
+    <h2>SQL Injection Detection Dashboard</h2>
+
+    <div class="summary">
+        <strong>Total attempts:</strong> {{ stats.total_attempts }} &nbsp;|
+        <strong>Total flagged SQLi:</strong> {{ stats.total_flagged }}
+        <div>
+            <strong>Breakdown:</strong>
+            {% for level, count in stats.breakdown.items() %}
+                {{ level }}: {{ count }}&nbsp;&nbsp;
+            {% endfor %}
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Timestamp</th>
+                <th>IP</th>
+                <th>Route</th>
+                <th>Payload</th>
+                <th>Risk Level</th>
+                <th>Attack Type</th>
+                <th>Blocked</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in logs %}
+                {% set cls = '' %}
+                {% if row.risk_level == 'LOW' %}{% set cls = 'low' %}{% endif %}
+                {% if row.risk_level == 'MEDIUM' %}{% set cls = 'medium' %}{% endif %}
+                {% if row.risk_level == 'HIGH' %}{% set cls = 'high' %}{% endif %}
+                {% if row.risk_level == 'CRITICAL' %}{% set cls = 'critical' %}{% endif %}
+                <tr class="{{ cls }}">
+                    <td>{{ row.timestamp }}</td>
+                    <td>{{ row.ip }}</td>
+                    <td>{{ row.route }}</td>
+                    <td><code>{{ row.payload }}</code></td>
+                    <td>{{ row.risk_level }}</td>
+                    <td>{{ row.attack_types }}</td>
+                    <td>{{ 'Yes' if row.was_blocked else 'No' }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
+

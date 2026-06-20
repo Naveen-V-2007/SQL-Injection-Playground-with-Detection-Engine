@@ -1,0 +1,40 @@
+++ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SAFE Login Page</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f7fff7; display:flex; align-items:center; justify-content:center; height:100vh; }
+        #box { background:white; padding:30px; border-radius:8px; box-shadow:0 0 8px rgba(0,0,0,0.08); width:360px }
+        .banner { background:#206a5d; color:white; padding:8px; border-radius:4px; text-align:center; margin-bottom:12px }
+        form { display:flex; flex-direction:column }
+        input[type=text], input[type=password] { padding:8px; margin-bottom:10px; border:1px solid #ccc }
+        input[type=submit] { padding:10px; background:#206a5d; color:white; border:none; cursor:pointer }
+        .links { margin-top:10px; text-align:center }
+    </style>
+</head>
+<body>
+    <div id="box">
+        <div class="banner">SAFE VERSION — Parameterized Query</div>
+
+        {% if error %}
+            <p style="color:red; text-align:center">{{ error }}</p>
+        {% endif %}
+
+        <form action="/login-safe" method="post">
+            <label>Username</label>
+            <input type="text" name="username" required>
+            <label>Password</label>
+            <input type="password" name="password" required>
+            <input type="submit" value="Login">
+        </form>
+
+        <div class="links">
+            <a href="/login">View Vulnerable Version</a> |
+            <a href="/search">Search</a> |
+            <a href="/dashboard">Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,25 @@
+# Virtual environment
+.venv/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# SQLite databases (generated from database.py)
+*.db
+
+# macOS
+.DS_Store
+
+# IDEs / editors
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Distribution / build
+dist/
+build/
+*.egg-info/
+

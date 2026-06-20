@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SQLi Playground</title>
+  <style>
+    /* Page background: dark terminal / security aesthetic */
+    :root{
+      --bg:#06121a;        /* page background */
+      --card:#0b2230;      /* slightly lighter card */
+      --accent:#00e6c3;    /* cyan/green accent */
+      --muted:#9fb3bf;     /* muted text */
+      --glass: rgba(255,255,255,0.03);
+    }
+    html,body{height:100%;margin:0;font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;background:var(--bg);color:#e6f7f1}
+
+    /* Center the card both vertically and horizontally */
+    .center-wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+
+    /* Card container */
+    .card{width:100%;max-width:920px;background:linear-gradient(180deg,var(--card),rgba(11,34,48,0.95));border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,0.6);padding:36px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* Header / title */
+    .title{display:flex;align-items:baseline;gap:16px}
+    h1{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace;font-weight:700;color:var(--accent);margin:0;font-size:34px;letter-spacing:0.6px}
+    .subtitle{color:var(--muted);margin:0;font-size:14px}
+
+    /* Navigation pills */
+    .nav-grid{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:999px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--accent);text-decoration:none;font-weight:600;backdrop-filter: blur(4px);transition:transform .14s ease,box-shadow .14s ease,background .14s ease}
+    .btn:hover{transform:translateY(-4px);box-shadow:0 8px 22px rgba(0,230,195,0.12);background:linear-gradient(90deg,rgba(0,230,195,0.04),rgba(0,230,195,0.02))}
+    .btn.secondary{color:#cfeee6;border-color:rgba(255,255,255,0.04)}
+
+    /* small helper text */
+    .meta{margin-top:18px;color:var(--muted);font-size:13px}
+
+    /* Responsive: stack buttons on narrow screens */
+    @media (max-width:560px){
+      .card{padding:20px}
+      h1{font-size:26px}
+      .nav-grid{flex-direction:column}
+      .btn{width:100%;padding:14px}
+    }
+  </style>
+</head>
+<body>
+  <div class="center-wrap">
+    <main class="card" role="main">
+      <div class="title">
+        <h1>SQLi Playground</h1>
+        <div style="margin-left:auto; font-size:12px; color:var(--muted)">Educational Demo</div>
+      </div>
+      <p class="subtitle">Educational SQL Injection Detection Platform</p>
+
+      <nav class="nav-grid" aria-label="Primary navigation">
+        <a class="btn" href="{{ url_for('login_vulnerable') }}">Vulnerable Login</a>
+        <a class="btn secondary" href="{{ url_for('login_safe') }}">Safe Login</a>
+        <a class="btn" href="{{ url_for('search') }}">Search</a>
+        <a class="btn secondary" href="{{ url_for('dashboard') }}">Dashboard</a>
+      </nav>
+
+      <p class="meta">No JavaScript required — everything is server-rendered. Use the Vulnerable Login to experiment with payloads and the Dashboard to observe detection logs in real time.</p>
+    </main>
+  </div>
+</body>
+</html>
+
